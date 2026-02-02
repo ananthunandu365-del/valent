@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Question 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background: #38b000;
+      color: white;
+    }
+
+    .no {
+      background: #ff595e;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Hey Fincy Joseph 💖</h1>
+  <p>Will you be my Valentine? 💘</p>
+
+  <button class="yes" onclick="yesClicked()">YES 😍</button>
+  <button class="no" id="noBtn">NO 🙄</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNoButton() {
+    const card = document.querySelector(".card");
+    const cardRect = card.getBoundingClientRect();
+
+    const x = Math.random() * (cardRect.width - 100);
+    const y = Math.random() * (cardRect.height - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  // Desktop: run away on hover
+  noBtn.addEventListener("mouseenter", moveNoButton);
+
+  // Mobile: run away on touch
+  noBtn.addEventListener("touchstart", moveNoButton);
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:#fff0f3;
+        font-family:Comic Sans MS;
+        text-align:center;
+      ">
+        <h1>💖 YAYYYY 💖</h1>
+        <h2>Fincy said YES 😍</h2>
+        <p>Ananthu BL is officially her Valentine 💘</p>
+        <p>Happy Valentine’s Day 🥰</p>
+      </div>
+    `;
+  }
+
+  // Initial random position
+  moveNoButton();
+</script>
+
+</body>
+</html>
